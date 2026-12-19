@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHSAT Practice — Mathematics (Form Q)</title>
+<style>
+:root{
+  --ink:#16202e; --ink-soft:#5a6579; --ink-faint:#8b94a5;
+  --rule:#dde3ec; --canvas:#eef1f6; --card:#fff;
+  --accent:#1f5aa8; --accent-soft:#e9f0fa; --accent-deep:#16416f;
+  --amber:#8a6114; --amber-bg:#fdf3dd; --amber-line:#e7cf9a;
+  --danger:#b42318; --ok:#15803d;
+  --ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--canvas);color:var(--ink);font-family:var(--ui);
+     font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+
+.bar{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff}
+.bar-in{max-width:1000px;margin:0 auto;padding:12px 24px;display:flex;
+        align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:14px;font-weight:600;letter-spacing:.02em}
+.brand span{color:#93a3bb;font-weight:500}
+.count{font-size:14px;color:#c2ccdb;font-variant-numeric:tabular-nums}
+.track{height:3px;background:#0d1725}
+.track i{display:block;height:100%;background:#5b9bd8;transition:width .25s ease}
+
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;
+      padding:34px 42px;margin:28px 0}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.qnum{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+      color:var(--ink-faint)}
+.badge{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+       color:var(--amber);background:var(--amber-bg);border:1px solid var(--amber-line);
+       padding:2px 8px;border-radius:4px}
+h1{font-size:29px;line-height:1.25;margin:0 0 15px}
+h2{font-size:16px;font-weight:700;margin:26px 0 10px}
+.lede{color:var(--ink-soft);margin:0 0 20px}
+
+.stem{font-size:19px;line-height:1.6}
+.stem p{margin:0 0 12px}
+.stem ul{margin:10px 0 12px;padding-left:22px}
+.stem li{margin-bottom:5px}
+.disp{text-align:center;margin:18px 0;font-size:19px}
+.fig{text-align:center;margin:18px 0;color:var(--ink)}
+.fig svg{max-width:100%;height:auto}
+.frac{display:inline-block;vertical-align:middle;text-align:center;
+      font-size:.92em;line-height:1.15;margin:0 2px}
+.frac .num{display:block;padding:0 3px}
+.frac .den{display:block;border-top:1px solid currentColor;padding:0 3px}
+.ovl{border-top:1px solid currentColor}
+sup{font-size:.72em;vertical-align:super;line-height:0}
+.tbl-title{text-align:center;font-size:15px;margin-bottom:7px}
+table.data{border-collapse:collapse;margin:0 auto 14px}
+table.data th,table.data td{border:1px solid var(--ink);padding:6px 14px;
+      font-size:15.5px;text-align:center}
+
+.choices{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.pickwrap{display:flex;align-items:flex-start;gap:13px;flex:1;text-align:left;
+  background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.choice{display:flex;align-items:flex-start;gap:13px;width:100%;text-align:left;
+        background:#fff;border:1.5px solid var(--rule);border-radius:8px;
+        padding:15px 18px;cursor:pointer;font-size:18.5px;line-height:1.55;color:var(--ink);
+        transition:border-color .12s,background .12s}
+.choice:hover{border-color:#b9c4d4;background:#fafbfd}
+.choice .ltr{flex:none;width:29px;height:29px;border-radius:50%;border:1.5px solid #c3ccd9;
+        display:flex;align-items:center;justify-content:center;font-size:14px;
+        font-weight:700;color:var(--ink-soft);margin-top:1px}
+.choice.on{border-color:var(--accent);background:var(--accent-soft)}
+.choice.on .ltr{background:var(--accent);border-color:var(--accent);color:#fff}
+.choice:focus-visible{outline:3px solid #9dc3ec;outline-offset:2px}
+
+.grid-in{margin-top:24px}
+.grid-in label{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);
+       margin-bottom:8px}
+.grid-in input{width:240px;font-size:25px;font-family:var(--ui);font-weight:600;
+       padding:14px 16px;border:1.5px solid #c3ccd9;border-radius:8px;
+       text-align:center;letter-spacing:.04em}
+.grid-in input:focus{outline:none;border-color:var(--accent);
+       box-shadow:0 0 0 3px var(--accent-soft)}
+.tblrow{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;margin:14px 0}
+.tblrow>div{display:flex;align-items:flex-start;gap:7px;font-size:15px}
+.tblrow table.data{margin:0}
+.stem svg{max-width:100%;height:auto}
+.hint{font-size:13px;color:var(--ink-faint);margin-top:9px}
+.paper-note{margin:16px 0 0;padding:14px 16px;border-left:4px solid #c9821f;
+     background:#fdf6ea;border-radius:0 7px 7px 0;font-size:16px;line-height:1.55}
+.paper-note b{color:#8a5a10}
+.badge.paper{background:#fdf0da;color:#8a5a10;border-color:#e6c48a}
+.paperflag{margin:0 0 20px;padding:13px 16px;border-left:4px solid #c9821f;
+     background:#fdf6ea;border-radius:0 7px 7px 0;font-size:15.5px}
+
+.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;
+      margin-top:28px;padding-top:20px;border-top:1px solid var(--rule)}
+.note{font-size:13.5px;color:var(--ink-faint);max-width:400px}
+.btns{display:flex;align-items:center;gap:10px}
+.btn{border:none;border-radius:8px;padding:13px 26px;font-size:16px;font-weight:600;
+     cursor:pointer;transition:background .12s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-deep)}
+.btn-ghost{background:none;color:var(--ink-soft);border:1.5px solid var(--rule);
+     padding:12px 18px}
+.btn-ghost:hover{background:#f3f5f9;color:var(--ink)}
+.btn:focus-visible{outline:3px solid #9dc3ec;outline-offset:2px}
+.arrow{width:62px;height:62px;border-radius:50%;border:none;background:var(--accent);
+     color:#fff;font-size:28px;line-height:1;cursor:pointer;display:flex;
+     align-items:center;justify-content:center;transition:background .12s,transform .12s}
+.arrow:hover{background:var(--accent-deep);transform:translateX(2px)}
+.arrow.finish{background:var(--ok)}
+.arrow.finish:hover{background:#136c34;transform:none}
+.arrow:focus-visible{outline:3px solid #9dc3ec;outline-offset:3px}
+
+.rules{list-style:none;padding:0;margin:0 0 6px}
+.rules li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);
+      font-size:16px;color:var(--ink-soft)}
+.rules li:last-child{border-bottom:none}
+.rules b{color:var(--ink);font-weight:650;flex:none;width:146px}
+.stats{display:flex;gap:34px;margin:6px 0 22px;flex-wrap:wrap}
+.stat .k{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-faint)}
+.stat .v{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+table.sheet{width:100%;border-collapse:collapse;margin-top:6px}
+table.sheet th{text-align:left;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;
+      color:var(--ink-faint);border-bottom:1.5px solid var(--rule);padding:8px 10px}
+table.sheet td{border-bottom:1px solid #eef1f6;padding:9px 11px;font-size:16px;
+      font-variant-numeric:tabular-nums}
+table.sheet td.q{color:var(--ink-faint);width:56px}
+table.sheet td.you{font-weight:650}
+.blank{color:var(--danger);font-weight:650}
+.right{color:var(--ok);font-weight:650}
+.wrong{color:var(--danger);font-weight:650}
+.sheetgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 26px}
+@media(max-width:700px){.sheetgrid{grid-template-columns:1fr}}
+
+.modal{position:fixed;inset:0;z-index:60;background:rgba(16,24,38,.55);
+      display:flex;align-items:center;justify-content:center;padding:20px}
+.modal[hidden]{display:none}
+.modal-card{background:#fff;border-radius:12px;padding:26px 28px;max-width:420px;width:100%;
+      box-shadow:0 18px 50px rgba(10,18,32,.3)}
+.modal-card h3{margin:0 0 8px;font-size:18px}
+.modal-card p{margin:0 0 20px;color:var(--ink-soft);font-size:15px}
+.modal-btns{display:flex;justify-content:flex-end;gap:10px}
+
+.printhead{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+.ph-title{font-size:15px;font-weight:700}
+.ph-meta{font-size:13px;color:var(--ink-soft);margin-top:3px}
+.namefield{display:flex;align-items:center;gap:10px;margin:0 0 18px}
+.namefield label{font-size:13px;font-weight:600;color:var(--ink-soft)}
+.namefield input{flex:1;max-width:280px;font-family:var(--ui);font-size:15px;padding:8px 12px;
+      border:1.5px solid #c3ccd9;border-radius:8px}
+.namefield input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tip{font-size:12.5px;color:var(--ink-faint);margin-top:12px}
+.missed{font-size:17px;font-weight:600;color:var(--danger);margin:0 0 4px;
+      font-variant-numeric:tabular-nums;line-height:1.6}
+.btns{flex-wrap:wrap;justify-content:flex-end}
+.rev-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+      flex-wrap:wrap;margin-bottom:4px}
+.verdict{font-size:14px;font-weight:650}
+.correct-note{margin-top:20px;padding:13px 16px;border-radius:8px;background:#f2f8f4;
+      border:1px solid #cfe6d8;font-size:16px}
+.correct-note b{color:var(--ok)}
+
+@media(max-width:640px){
+  .card{padding:22px 18px;border-radius:8px}
+  .bar-in{padding:9px 14px}.wrap{padding:0 12px}
+  h1{font-size:22px}.stem,.choice{font-size:16.5px}
+  .actions{flex-direction:column;align-items:stretch}
+  .btns{justify-content:space-between}.note{max-width:none}
+  .arrow{width:54px;height:54px;font-size:25px}
+}
+@media print{
+  @page{margin:14mm}
+  .bar,.track,.actions,.noprint,.modal,.namefield{display:none!important}
+  body{background:#fff;font-size:12px}
+  .wrap{max-width:none;padding:0}
+  .card{border:none;margin:0;padding:0;border-radius:0}
+  h1{font-size:18px;margin-bottom:6px}
+  h2{font-size:13px;margin:14px 0 6px}
+  .stats{gap:26px;margin:4px 0 12px}.stat .v{font-size:19px}
+  .sheetgrid{gap:0 18px}
+  table.sheet td,table.sheet th{padding:2.5px 7px;font-size:11px}
+  tr{page-break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- content helpers ---------- */
+.rep{border-top:1.4px solid currentColor;padding:0 1px}
+.rad{border-top:1.1px solid currentColor;padding:0 2px 0 1px;margin-left:-1px}
+.tw{margin:16px 0;text-align:center}
+.tt{font-family:var(--ui);font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:7px}
+table.data{border-collapse:collapse;margin:0 auto;font-size:16px}
+table.data th,table.data td{border:1px solid #b9c4d1;padding:6px 16px;text-align:center}
+table.data th{background:#eef2f7;font-weight:600}
+p.ent{font-size:15.5px;color:var(--ink-soft);margin:10px 0 4px}
+p.note{font-size:15px;color:var(--ink-soft)}
+
+/* ---------- answer eliminator ---------- */
+.choice{position:relative}
+.choice .ct{flex:1}
+.elim{flex:none;width:30px;height:30px;border-radius:50%;border:1.4px solid var(--rule);
+      background:#fff;color:var(--ink-faint);font-family:var(--ui);font-size:15px;
+      line-height:1;cursor:pointer;align-self:center;margin-left:10px;padding:0}
+.elim:hover{border-color:#b42318;color:#b42318;background:#fdf3f2}
+.choice.struck .ct{text-decoration:line-through;opacity:.42}
+.choice.struck .ltr{opacity:.42}
+.choice.struck .elim{border-color:#b42318;color:#b42318;background:#fdf3f2}
+.elimhint{font-size:13.5px;color:var(--ink-faint);font-family:var(--ui);margin:10px 0 0}
+
+/* ---------- multi-select ---------- */
+.choice .box{flex:none;width:21px;height:21px;border:1.7px solid var(--rule);border-radius:4px;
+     background:#fff;display:flex;align-items:center;justify-content:center;
+     font-size:14px;color:#fff;align-self:center}
+.choice.on .box{background:var(--accent);border-color:var(--accent)}
+.pickmsg{font-family:var(--ui);font-size:13.5px;margin-top:10px;color:var(--ink-soft)}
+.pickmsg.full{color:#15803d}
+
+/* ---------- one answer per row ---------- */
+table.rt{border-collapse:collapse;margin:16px auto 4px;font-size:16px;min-width:76%}
+table.rt th,table.rt td{border:1px solid #b9c4d1;padding:10px 14px;text-align:center}
+table.rt th{background:#eef2f7;font-weight:600;font-family:var(--ui);font-size:14px}
+table.rt td.lab{text-align:left;font-size:17px}
+.rdo{width:21px;height:21px;border:1.7px solid var(--rule);border-radius:50%;background:#fff;
+     cursor:pointer;display:inline-block;padding:0}
+.rdo.on{border-color:var(--accent);border-width:6px}
+
+/* ---------- inline drop-downs ---------- */
+.ddline{margin:14px 0;font-size:18px;line-height:1.7}
+.ddline select{font:inherit;font-size:16px;padding:5px 8px;border:1.5px solid var(--rule);
+     border-radius:6px;background:#fff;color:var(--ink);margin:0 4px}
+.ddline select:focus{outline:none;border-color:var(--accent);
+     box-shadow:0 0 0 3px rgba(47,111,176,.16)}
+
+/* ---------- drag / click to place ---------- */
+.tray{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 6px}
+.tok{font-family:var(--ui);font-size:15px;font-weight:600;color:var(--accent);
+     border:1.5px solid var(--accent);border-radius:7px;padding:7px 15px;background:#fff;
+     cursor:pointer}
+.tok.held{background:var(--accent);color:#fff}
+.tok.used{opacity:.3;cursor:default}
+.dropcell{min-width:96px;height:38px;border:1.6px dashed #9fb0c4;border-radius:6px;
+     background:#fbfcfe;cursor:pointer;display:flex;align-items:center;justify-content:center;
+     font-weight:600;color:var(--accent);margin:0 auto}
+.dropcell.filled{border-style:solid;border-color:var(--accent);background:#eef4fb}
+.dropcell.target{border-color:var(--accent);background:#e8f0fa}
+
+/* ---------- expression entry ---------- */
+.grid-in input.exprbox,.exprbox{width:100%;font-size:22px;font-family:var(--serif);padding:12px 14px;
+     border:1.5px solid var(--rule);border-radius:8px;color:var(--ink);box-sizing:border-box}
+.exprbox:focus{outline:none;border-color:var(--accent);
+     box-shadow:0 0 0 3px rgba(47,111,176,.16)}
+.pal{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:12px;
+     border:1.5px solid var(--accent);border-radius:9px;padding:9px;background:#f7f9fc}
+.pal button{font-family:var(--serif);font-size:18px;padding:9px 0;background:#eef2f7;
+     border:1px solid #d3dbe5;border-radius:6px;cursor:pointer;color:var(--ink)}
+.pal button:hover{background:#e2e9f2}
+.pal button.util{font-family:var(--ui);font-size:14px;background:#fff}
+@media (max-width:620px){.pal{grid-template-columns:repeat(5,1fr)}}
+
+/* ---------- highlighter ---------- */
+mark.hl{background:#ffe6a0;color:inherit;border-radius:2px;padding:.5px 0;cursor:pointer;
+  box-shadow:0 0 0 1px rgba(201,154,22,.3)}
+mark.hl:hover{background:#ffd978}
+[data-hl]{-webkit-user-select:text;user-select:text}
+.hlbar{position:absolute;z-index:70}
+.hlbar button{font-family:var(--ui);font-size:12.5px;font-weight:600;color:#fff;
+  background:#1f2b3d;border:0;border-radius:7px;padding:7px 12px;cursor:pointer;
+  box-shadow:0 5px 16px rgba(16,24,40,.3);white-space:nowrap}
+.hlbar button:hover{background:#2d3d55}
+.hlhint{font-family:var(--ui);font-size:12px;color:var(--ink-soft);margin:10px 0 0}
+</style>
+</head>
+<body>
+<header class="bar" id="bar" hidden>
+  <div class="bar-in">
+    <div class="brand">SHSAT Practice <span>&middot; Mathematics &middot; Form Q</span></div>
+    <div class="count" id="count">0 of 57 answered</div>
+  </div>
+</header>
+<div class="track" id="track" hidden><i id="trackbar" style="width:0%"></i></div>
+<main class="wrap" id="app"></main>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-h">
+  <div class="modal-card">
+    <h3 id="modal-h">Are you sure?</h3>
+    <p id="modal-p"></p>
+    <div class="modal-btns">
+      <button class="btn btn-ghost" id="modal-no">Cancel</button>
+      <button class="btn btn-primary" id="modal-yes">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var DATA = [{"n": 1, "topic": "Decimals", "type": "mc", "stem": "<div class='disp'>0.6 &times; 0.05 =</div>", "sol": "Multiply as whole numbers, then count decimal places: 6 &times; 5 = 30. There is one decimal place in 0.6 and two in 0.05, so the answer needs three: <b>0.03</b>.<br><br>Getting 0.3 means counting only two places; 0.003 means counting four.", "fig": null, "src": "items2#2", "opts": ["0.003", "0.03", "0.3", "3.0"], "ai": 1}, {"n": 2, "topic": "Decimal division", "type": "mc", "stem": "<div class='disp'>18.63 &divide; 0.09 =</div>", "sol": "Move both decimal points two places to the right so the divisor becomes a whole number: 18.63 &divide; 0.09 becomes 1863 &divide; 9 = <b>207</b>.<br><br>A quick check: 0.09 is small, so the answer must be much larger than 18.63. Anything near 20 can be ruled out on sight.", "fig": null, "src": "items3#2", "opts": ["0.207", "2.07", "20.7", "207"], "ai": 3}, {"n": 3, "topic": "Fractions", "type": "mc", "stem": "<div class='disp'><span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">8</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span> + <span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span> =</div>", "sol": "Use the common denominator 8. 3/8 + 1/4 + 1/2 = 3/8 + 2/8 + 4/8 = 9/8 = <b>1⅛</b>.<br><br>7/8 comes from converting only one of the two fractions; 5/14 comes from adding numerators and denominators across, which is never a valid step.", "fig": null, "src": "items2#1", "opts": ["1<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">8</span></span>", "<span class=\"frac\"><span class=\"num\">7</span><span class=\"den\">8</span></span>", "<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">14</span></span>", "1<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span>"], "ai": 0}, {"n": 4, "topic": "Integers", "type": "mc", "stem": "<p>If <i>a</i> = 5 and <i>b</i> = &minus;3, what is the value of 2<i>a</i> &minus; 4<i>b</i>?</p>", "sol": "Substitute carefully, watching the sign of <i>b</i>:<br>2<i>a</i> &minus; 4<i>b</i> = 2(5) &minus; 4(&minus;3) = 10 + 12 = <b>22</b>.<br><br>Subtracting a negative adds. Treating &minus;4<i>b</i> as &minus;12 instead of +12 gives &minus;2, the trap this item is built on.", "fig": null, "src": "items2#9", "opts": ["&minus;2", "10", "22", "32"], "ai": 2}, {"n": 5, "topic": "Absolute value", "type": "mc", "stem": "<p>If <i>x</i> = &minus;3, what is the value of</p><div class='disp'>|<i>x</i> + <i>x</i><sup>2</sup> + <i>x</i><sup>3</sup>| &minus; |<i>x</i> + 2<i>x</i> + 3<i>x</i>| ?</div>", "sol": "Work each absolute value separately with <i>x</i> = &minus;3.<br>First: <i>x</i> + <i>x</i><sup>2</sup> + <i>x</i><sup>3</sup> = &minus;3 + 9 &minus; 27 = &minus;21, so |&minus;21| = 21.<br>Second: <i>x</i> + 2<i>x</i> + 3<i>x</i> = 6<i>x</i> = &minus;18, so |&minus;18| = 18.<br>21 &minus; 18 = <b>3</b>.<br><br>Note that <i>x</i><sup>2</sup> is positive and <i>x</i><sup>3</sup> is negative when <i>x</i> is negative — that is where this one usually goes wrong.", "fig": null, "src": "items3#26", "opts": ["&minus;39", "&minus;3", "3", "39"], "ai": 2}, {"n": 6, "topic": "Percent of a number", "type": "mc", "stem": "<p>What is 35% of 240?</p>", "sol": "35% of 240 = 0.35 &times; 240 = <b>84</b>.<br><br>Or in parts: 10% is 24, so 30% is 72; 5% is 12; 72 + 12 = 84.", "fig": null, "src": "items2#3", "opts": ["6.9", "84", "96", "684"], "ai": 1}, {"n": 7, "topic": "Divisibility rules", "type": "mc", "stem": "In the four-digit number 7<u>&nbsp;&nbsp;</u>4<u>&nbsp;&nbsp;</u> the tens digit is 6. If the number 7<i>h</i>46 is divisible by 9, what is the value of the hundreds digit <i>h</i>?", "sol": "A number is divisible by 9 when its digits sum to a multiple of 9. 7 + h + 4 + 6 = 17 + h, and the next multiple of 9 above 17 is 18, so h = 1.", "fig": null, "src": "ws_items#4", "opts": ["1", "2", "5", "8"], "ai": 0}, {"n": 8, "topic": "Order of operations", "type": "mc", "stem": "<p>Start with the number 87.46 and perform the following steps in order:</p><ul><li>Step 1: Multiply by 10.</li><li>Step 2: Add 0.5 to the result of Step 1.</li><li>Step 3: Drop the digits after the decimal point.</li><li>Step 4: Divide by 10.</li></ul><p>What is the result?</p>", "sol": "Follow the steps in order, and do not round early.<br>87.46 &times; 10 = 874.6<br>874.6 + 0.5 = 875.1<br>Dropping the digits after the decimal point gives 875<br>875 &divide; 10 = <b>87.5</b><br><br>The sequence is the standard rounding-to-the-nearest-tenth procedure written out longhand. 87.4 comes from skipping the “add 0.5” step.", "fig": null, "src": "items3#34", "opts": ["8.75", "87.4", "87.5", "875"], "ai": 2}, {"n": 9, "topic": "LCM", "type": "num", "stem": "<p>Two shuttle buses leave a terminal at 8:00 a.m. One bus leaves the terminal every 18 minutes, and the other leaves every 24 minutes. How many minutes after 8:00 a.m. do the two buses next leave the terminal at the same time?</p>", "sol": "The buses coincide at every common multiple of 18 and 24, so find the least common multiple.<br>18 = 2 &middot; 3<sup>2</sup> and 24 = 2<sup>3</sup> &middot; 3, so the LCM is 2<sup>3</sup> &middot; 3<sup>2</sup> = <b>72</b> minutes.<br><br>42 is the sum of the two intervals, not a common multiple.", "fig": null, "src": "items2#40", "ans": "72", "opts": []}, {"n": 10, "topic": "Mean", "type": "mc", "stem": "<p>Dev scored 82, 90, 76, 88, and 94 on five quizzes. What is the mean of his five scores?</p>", "sol": "Add the five scores and divide by 5:<br>82 + 90 + 76 + 88 + 94 = 430, and 430 &divide; 5 = <b>86</b>.", "fig": null, "src": "items2#7", "opts": ["84", "86", "88", "90"], "ai": 1}, {"n": 11, "topic": "Ratio", "type": "mc", "stem": "<p>A bag contains 12 red counters and 18 blue counters and no others. What is the ratio of red counters to the total number of counters, in lowest terms?</p>", "sol": "The question asks for red to <i>total</i>, not red to blue. The total is 12 + 18 = 30 counters.<br>12 : 30 = <b>2 : 5</b>.<br><br>2 : 3 is the red-to-blue ratio — the most common wrong answer here, and the reason the word “total” is worth underlining as you read.", "fig": null, "src": "items2#4", "opts": ["2 : 3", "3 : 2", "3 : 5", "2 : 5"], "ai": 3}, {"n": 12, "topic": "Comparing unit prices", "type": "num", "stem": "<p>A store sells 1-gallon containers of milk for $3.50. The store also sells juice in a 6-pack of 10-fluid-ounce bottles for $3.00. Suppose the store wants to sell its juice in gallon containers instead. To the nearest dollar, how much more would a gallon of juice cost than a gallon of milk? <i>(Note: 1 gallon = 128 fluid ounces.)</i></p>", "sol": "Work out the price of a gallon of each, then compare.<br>The juice 6-pack holds 6 &times; 10 = 60 fluid ounces for $3.00, which is $0.05 per fluid ounce.<br>A gallon is 128 fluid ounces, so a gallon of juice would cost 128 &times; $0.05 = $6.40.<br>$6.40 &minus; $3.50 = $2.90, which to the nearest dollar is <b>$3</b>.<br><br>The two containers are different sizes, so the prices cannot be compared until both are put on the same per-gallon footing.", "fig": null, "src": "items3#12", "ans": "3", "opts": []}, {"n": 13, "topic": "Unit conversion", "type": "mc", "stem": "<p>A rain gauge shows that 45 centimeters of rain fell during a storm. If 1 inch is equal to approximately 2.5 centimeters, about how many inches of rain fell?</p>", "sol": "Divide, since each inch accounts for 2.5 centimeters:<br>45 &divide; 2.5 = <b>18</b> inches.<br><br>Multiplying gives 112.5, which should look wrong immediately — an inch is bigger than a centimeter, so the number of inches must be smaller than 45.", "fig": null, "src": "items3#5", "opts": ["18", "22.5", "47.5", "112.5"], "ai": 0}, {"n": 14, "topic": "Linear equation", "type": "mc", "stem": "<p>If 7<i>x</i> &minus; 9 = 4<i>x</i> + 15, what is the value of <i>x</i>?</p>", "sol": "Collect the variable on one side:<br>7<i>x</i> &minus; 9 = 4<i>x</i> + 15<br>3<i>x</i> &minus; 9 = 15<br>3<i>x</i> = 24<br><i>x</i> = <b>8</b><br><br>Check: 7(8) &minus; 9 = 47 and 4(8) + 15 = 47.", "fig": null, "src": "items2#5", "opts": ["2", "6", "8", "24"], "ai": 2}, {"n": 15, "topic": "Ratios", "type": "mc", "stem": "<p>In a bowl of fruit, the ratio of apples to pears is the same as the ratio of plums to peaches. If there are 9 pears, 10 plums, and 15 peaches, how many apples are there?</p>", "sol": "Equal ratios means apples : pears = plums : peaches, so<br><i>a</i>/9 = 10/15.<br>10/15 simplifies to 2/3, so <i>a</i>/9 = 2/3 and <i>a</i> = <b>6</b>.<br><br>Pairing the numbers in the order they appear in the sentence rather than by the ratio stated is what produces the other choices.", "fig": null, "src": "items3#20", "opts": ["4", "6", "13", "16"], "ai": 1}, {"n": 16, "topic": "Median", "type": "mc", "stem": "<p>The six values below show the number of books read by each member of a reading group last year.</p><div class='disp'>14,&nbsp; 9,&nbsp; 21,&nbsp; 9,&nbsp; 17,&nbsp; 25</div><p>What is the median of these values?</p>", "sol": "The median needs the values in order first:<br>9, 9, 14, 17, 21, 25.<br>With six values there is no single middle one, so average the third and fourth: (14 + 17) &divide; 2 = <b>15.5</b>.<br><br>Taking the middle of the list as written, without sorting, gives 17.", "fig": null, "src": "items2#16", "opts": ["14", "15.5", "16", "17"], "ai": 1}, {"n": 17, "topic": "Square roots", "type": "num", "stem": "<div class='disp'>&radic;<span class='ovl'>&nbsp;121&nbsp;</span> + &radic;<span class='ovl'>&nbsp;49&nbsp;</span></div><p>What is the value of the expression above?</p>", "sol": "Each square root is exact:<br>&radic;121 = 11 and &radic;49 = 7, so the sum is <b>18</b>.<br><br>The roots must be taken separately — &radic;(121 + 49) = &radic;170, which is not the same thing.", "fig": null, "src": "items2#10", "ans": "18", "opts": []}, {"n": 18, "topic": "Perimeter", "type": "mc", "stem": "<p>The length of a rectangle is 3 times its width. The perimeter of the rectangle is 64 centimeters. What is the length of the rectangle?</p>", "sol": "Let the width be <i>w</i>, so the length is 3<i>w</i>.<br>Perimeter = 2(<i>w</i> + 3<i>w</i>) = 8<i>w</i> = 64, so <i>w</i> = 8.<br>The length is 3(8) = <b>24 cm</b>.<br><br>8 cm is the width and 16 cm is half the perimeter minus the width — both are real steps on the way, which is what makes them tempting.", "fig": null, "src": "items2#13", "opts": ["24 cm", "16 cm", "8 cm", "32 cm"], "ai": 0}, {"n": 19, "topic": "Angles on a line", "type": "mc", "stem": "<p>In the figure below, three rays meet a straight line at the same point.</p><div class=\"fig\"><svg viewBox=\"0 0 480 220\" width=\"480\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia,serif\" font-size=\"15\" fill=\"#1a2433\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"40\" y1=\"190\" x2=\"440\" y2=\"190\" stroke=\"#1a2433\" stroke-width=\"1.8\"/><line x1=\"240\" y1=\"190\" x2=\"147.651\" y2=\"71.7984\" stroke=\"#1a2433\" stroke-width=\"1.8\"/><line x1=\"240\" y1=\"190\" x2=\"286.353\" y2=\"47.3415\" stroke=\"#1a2433\" stroke-width=\"1.8\"/><circle cx=\"240\" cy=\"190\" r=\"3.6\" fill=\"#1a2433\"/><path d=\"M 214.142 156.904 A 42 42 0 0 0 198 190\" fill=\"none\" stroke=\"#1a2433\" stroke-width=\"1.4\"/><text x=\"177.084\" y=\"164.314\" text-anchor=\"middle\" font-size=\"16\" >42&deg;</text><path d=\"M 252.979 150.056 A 42 42 0 0 0 214.142 156.904\" fill=\"none\" stroke=\"#1a2433\" stroke-width=\"1.4\"/><text x=\"227.845\" y=\"126.063\" text-anchor=\"middle\" font-size=\"16\" ><tspan font-style='italic'>x</tspan>&deg;</text><path d=\"M 282 190 A 42 42 0 0 0 252.979 150.056\" fill=\"none\" stroke=\"#1a2433\" stroke-width=\"1.4\"/><text x=\"296.631\" y=\"153.855\" text-anchor=\"middle\" font-size=\"16\" >65&deg;</text></svg></div><p>What is the value of <i>x</i>?</p>", "sol": "The three angles sit on a straight line, so they total 180&deg;.<br>42 + <i>x</i> + 65 = 180<br><i>x</i> = 180 &minus; 107 = <b>73</b>.<br><br>107 is the sum of the two known angles, not the remainder.", "fig": null, "src": "items2#8", "opts": ["63", "73", "83", "107"], "ai": 1}, {"n": 20, "topic": "Circumference", "type": "mc", "stem": "<p>Marisol wants to put a ribbon around the edge of a circular tray with a radius of 8 inches. What is the distance, in inches, around the edge of the tray? Use 3.14 for &pi;.</p>", "sol": "The distance around a circle is its circumference:<br>C = 2&pi;<i>r</i> = 2(3.14)(8) = <b>50.24</b> inches.<br><br>25.12 uses the radius as though it were the diameter; 200.96 is the area formula &pi;<i>r</i><sup>2</sup> by mistake.", "fig": null, "src": "items3#6", "opts": ["25.12", "50.24", "100.48", "200.96"], "ai": 1}, {"n": 21, "topic": "Writing expressions", "type": "mc", "stem": "<p>A print shop charges a flat fee of $8 for an order, plus $3 for each poster in the order. Which expression gives the total cost, in dollars, of an order of <i>n</i> posters?</p>", "sol": "The $3 applies to each poster and the $8 applies once to the whole order, so the cost is 3 per poster plus a single 8: <b>3<i>n</i> + 8</b>.<br><br>8<i>n</i> + 3 reverses the two roles, and 3(<i>n</i> + 8) charges the flat fee on every poster.", "fig": null, "src": "items2#15", "opts": ["8<i>n</i> + 3", "8(<i>n</i> + 3)", "11<i>n</i>", "3<i>n</i> + 8"], "ai": 3}, {"n": 22, "topic": "Exponent laws", "type": "mc", "stem": "<div class='disp'><span class=\"frac\"><span class=\"num\">(<i>x</i><sup>5</sup>)(<i>x</i><sup>3</sup>)</span><span class=\"den\"><i>x</i><sup>2</sup></span></span></div><p>Which expression is equivalent to the expression above?</p>", "sol": "Add the exponents when multiplying and subtract when dividing:<br>(<i>x</i><sup>5</sup>)(<i>x</i><sup>3</sup>) = <i>x</i><sup>8</sup>, then <i>x</i><sup>8</sup> &divide; <i>x</i><sup>2</sup> = <b><i>x</i><sup>6</sup></b>.<br><br><i>x</i><sup>15</sup> comes from multiplying the exponents instead of adding them.", "fig": null, "src": "items2#17", "opts": ["<i>x</i><sup>6</sup>", "<i>x</i><sup>7</sup>", "<i>x</i><sup>10</sup>", "<i>x</i><sup>15</sup>"], "ai": 0}, {"n": 23, "topic": "Percent increase", "type": "mc", "stem": "<p>Devin earns $15 per hour at his job. He is offered a new job that will pay $18 per hour. What will be the percent increase in Devin&rsquo;s hourly pay if he takes the new job?</p>", "sol": "Percent increase compares the change to the <i>original</i> amount:<br>change = 18 &minus; 15 = 3<br>3 &divide; 15 = 0.20 = <b>20%</b><br><br>Dividing by the new wage instead gives about 16.7%, which is the standard trap on every percent-change question.", "fig": null, "src": "items3#8", "opts": ["3%", "17%", "20%", "120%"], "ai": 2}, {"n": 24, "topic": "Constant of proportionality", "type": "mc", "stem": "<p>The height of a seedling, in millimeters, is proportional to the number of days the seedling has grown. The seedling has grown 36 millimeters in 9 days. What is the constant of proportionality, in millimeters per day?</p>", "sol": "The constant of proportionality is the growth per single day:<br>36 &divide; 9 = <b>4</b> millimeters per day.<br><br>0.25 divides the other way, giving days per millimeter.", "fig": null, "src": "items3#9", "opts": ["0.25", "4", "27", "45"], "ai": 1}, {"n": 25, "topic": "Percent of a total", "type": "mc", "stem": "<p>Out of 2,500 high school students, 325 were enrolled in the orchestra. What percentage of the entire group of 2,500 students were in the orchestra?</p>", "sol": "Divide the part by the whole, then convert:<br>325 &divide; 2,500 = 0.13 = <b>13%</b>.<br><br>1.3% drops a decimal place, and 7.69% divides the whole by the part.", "fig": null, "src": "items3#23", "opts": ["1.3%", "7.69%", "13%", "76.9%"], "ai": 2}, {"n": 26, "topic": "Average speed", "type": "num", "stem": "<p>A cyclist rides from Oakdale to Brenton at an average speed of 12 miles per hour. She returns along the same road at an average speed of 24 miles per hour. What is her average speed, in miles per hour, for the entire round trip?</p>", "sol": "Average speed is total distance over total time, not the average of the two speeds. Take the one-way distance as 24 miles, since 24 works with both rates.<br>Out: 24 &divide; 12 = 2 hours. Back: 24 &divide; 24 = 1 hour.<br>Total: 48 miles in 3 hours = <b>16</b> miles per hour.<br><br>18 is the average of 12 and 24, which is wrong because she spends twice as long on the slow leg. Any one-way distance gives 16.", "fig": null, "src": "items2#31", "ans": "16", "opts": []}, {"n": 27, "topic": "Probability", "type": "mc", "stem": "<p>A spinner is divided into 8 sections of equal size, numbered 1 through 8. The arrow is spun once and lands on a section at random. What is the probability that the number it lands on is both even and greater than 3?</p>", "sol": "List the numbers that satisfy <i>both</i> conditions. Even: 2, 4, 6, 8. Of those, greater than 3: 4, 6, 8 — three outcomes out of eight, so the probability is <b>3/8</b>.<br><br>1/2 counts every even number and 5/8 counts every number greater than 3; each ignores one of the two conditions.", "fig": null, "src": "items2#25", "opts": ["<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">4</span></span>", "<span class=\"frac\"><span class=\"num\">5</span><span class=\"den\">8</span></span>", "<span class=\"frac\"><span class=\"num\">1</span><span class=\"den\">2</span></span>", "<span class=\"frac\"><span class=\"num\">3</span><span class=\"den\">8</span></span>"], "ai": 3}, {"n": 28, "topic": "Two-way tables", "type": "mc", "stem": "<p><div class='tbl-title'>VISITORS TO THE SCIENCE CENTER</div><table class='data'><tr><th></th><th>Male</th><th>Female</th></tr><tr><td>Children</td><td>420</td><td>380</td></tr><tr><td>Adults</td><td>250</td><td>450</td></tr></table></p><p>The table above shows the number of people who visited the science center in one day. The largest of the four groups made up what percentage of all visitors on that day?</p>", "sol": "Find the total first: 420 + 380 + 250 + 450 = 1,500 visitors.<br>The largest of the four groups is adult females at 450.<br>450 &divide; 1,500 = 0.30 = <b>30%</b>.<br><br>28% uses the 420 children, which is the largest number in the first column but not in the table.", "fig": null, "src": "items3#24", "opts": ["17%", "25%", "28%", "30%"], "ai": 3}, {"n": 29, "topic": "Exterior angle", "type": "mc", "stem": "<p>In the figure below, <i>BCD</i> is a straight line segment.</p><div class=\"fig\"><svg viewBox=\"0 0 450 236\" width=\"450\" height=\"236\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia,serif\" font-size=\"15\" fill=\"#1a2433\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"168,36 56,196 300,196\" fill=\"#eef2f7\" stroke=\"#1a2433\" stroke-width=\"1.8\"/><line x1=\"300\" y1=\"196\" x2=\"414\" y2=\"196\" stroke=\"#1a2433\" stroke-width=\"1.8\"/><text x=\"168\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"40\" y=\"204\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"294\" y=\"220\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"428\" y=\"202\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">D</text><path d=\"M 92 196 A 36 36 0 0 0 76.6446 166.508\" fill=\"none\" stroke=\"#1a2433\" stroke-width=\"1.4\"/><text x=\"107.445\" y=\"174.215\" text-anchor=\"middle\" font-size=\"15\" >48&deg;</text><path d=\"M 148.502 63.8539 A 34 34 0 0 0 189.637 62.2267\" fill=\"none\" stroke=\"#1a2433\" stroke-width=\"1.4\"/><text x=\"170.213\" y=\"96.9562\" text-anchor=\"middle\" font-size=\"15\" >67&deg;</text><path d=\"M 332 196 A 32 32 0 0 0 279.636 171.316\" fill=\"none\" stroke=\"#1a2433\" stroke-width=\"1.4\"/><text x=\"327.025\" y=\"151.155\" text-anchor=\"middle\" font-size=\"16\" ><tspan font-style='italic'>x</tspan>&deg;</text></svg></div><p>What is the value of <i>x</i>?</p>", "sol": "An exterior angle of a triangle equals the sum of the two angles not next to it, so <i>x</i> = 48 + 67 = <b>115</b>.<br><br>The longer route gives the same answer: the third angle inside the triangle is 180 &minus; 48 &minus; 67 = 65, and <i>x</i> = 180 &minus; 65 = 115. Stopping at 65 is the most common slip.", "fig": null, "src": "items2#19", "opts": ["65", "113", "115", "125"], "ai": 2}, {"n": 30, "topic": "Vertical and supplementary angles", "type": "mc", "stem": "In the figure, what is the value of <i>x</i>?", "sol": "The two marked angles form a straight line, so they are supplementary: (5x &minus; 8) + (2x + 22) = 180. That gives 7x + 14 = 180, so 7x = 166 &mdash; see the note below.", "fig": "q30", "src": "ws_items#31", "opts": ["18", "22", "26", "30"], "ai": 1}];
+var DATA_FIGS = {"q30": "<div class=\"fig\"><svg viewBox=\"0 0 350 162\" width=\"350\" height=\"162\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Georgia,serif\" font-size=\"15\" fill=\"#1a2433\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"89\" y1=\"80\" x2=\"261\" y2=\"80\" stroke=\"#1a2433\" stroke-width=\"1.6\"/><line x1=\"102.874\" y1=\"126.839\" x2=\"247.126\" y2=\"33.161\" stroke=\"#1a2433\" stroke-width=\"1.6\"/><path d=\"M 203.515 61.4823 A 34 34 0 0 0 141 80\" fill=\"none\" stroke=\"#1a2433\" stroke-width=\"1.4\"/><text x=\"139\" y=\"64\" text-anchor=\"middle\" font-size=\"14\" >(5x &minus; 8)&deg;</text><path d=\"M 154.872 93.0713 A 24 24 0 0 0 199 80\" fill=\"none\" stroke=\"#1a2433\" stroke-width=\"1.4\"/><text x=\"205\" y=\"110\" text-anchor=\"middle\" font-size=\"14\" >(2x + 22)&deg;</text></svg></div>"};
+var TOTAL = DATA.length;
+var PAPER_Q = 0;          // Form Q has no paper-graded item
+var STORE = "shsat_formN_math_v1";
+
+var idx = 0, answers = {}, pending = null, elapsed = 0;
+var elim = {};            // elim[n] = "AC" : choices the student crossed out
+var newQ = true;          // true for one render when we have moved to a new question
+var clickY = null;        // page scroll as it was BEFORE the browser focused a button
+
+// A click focuses the button, and the browser scrolls that button into view before any
+// click handler runs. Snapshot the real position on mousedown, which fires first.
+document.addEventListener("mousedown", function(){
+  clickY = window.pageYOffset || document.documentElement.scrollTop || 0;
+}, true);
+document.addEventListener("touchstart", function(){
+  clickY = window.pageYOffset || document.documentElement.scrollTop || 0;
+}, true);
+var held = null;          // the token currently picked up on a drag-table item
+var mode = "start", reviewIdx = 0, ticker = null;
+
+var app = document.getElementById("app");
+var bar = document.getElementById("bar");
+var track = document.getElementById("track");
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function fmt(sec){
+  if (sec < 0) sec = 0;
+  var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+  return h + ":" + (m<10?"0":"") + m + ":" + (s<10?"0":"") + s;
+}
+function norm(v){
+  return String(v == null ? "" : v).trim()
+    .replace(/&minus;/g,"-").replace(/\u2212/g,"-").replace(/[$,%\s]/g,"");
+}
+function sameAnswer(a, b){
+  var x = norm(a), y = norm(b);
+  if (!x) return false;
+  if (x === y) return true;
+  var fx = parseFloat(x), fy = parseFloat(y);
+  return !isNaN(fx) && !isNaN(fy) && Math.abs(fx - fy) < 1e-9;
+}
+
+/* ------------------------------------------------------------ answer helpers */
+// Every answer is stored as a STRING so that saving, loading and the score report
+// stay unchanged; these two functions are the only places that know the shape.
+function blankFor(q){
+  if (q.type === "rowtable") return new Array(q.rows.length + 1).join("-");
+  if (q.type === "dropdown") return new Array(q.parts.length + 1).join("-");
+  if (q.type === "dragtable"){
+    var a = []; for (var i = 0; i < q.correct.length; i++) a.push("");
+    return a.join("|");
+  }
+  return "";
+}
+function parts(a, q){
+  var blank = blankFor(q);
+  var s = (a == null || a === "") ? blank : String(a);
+  if (q.type === "dragtable") return s.split("|");
+  return s.split("");
+}
+function normExpr(v){
+  return String(v == null ? "" : v)
+    .replace(/≤/g, "<=").replace(/≥/g, ">=")
+    .replace(/−|–|—/g, "-")
+    .replace(/×|·|∙/g, "*").replace(/÷/g, "/")
+    .replace(/\s+/g, "").toLowerCase();
+}
+function checkAnswer(q, a){
+  if (a == null || a === "") return false;
+  switch (q.type){
+    case "multi": {
+      var want = q.ais.map(function(i){ return "ABCDE".charAt(i); }).sort().join("");
+      return String(a).split("").sort().join("") === want;
+    }
+    case "rowtable":
+      return String(a) === q.correct.join("");
+    case "dropdown":
+      return String(a) === q.parts.map(function(p){ return String(p[2]); }).join("");
+    case "dragtable":
+      return String(a) === q.correct.join("|");
+    case "expr": {
+      var got = normExpr(a);
+      for (var i = 0; i < q.ans.length; i++){ if (normExpr(q.ans[i]) === got) return true; }
+      return false;
+    }
+    case "num": {
+      var x = parseFloat(norm(a)), y = parseFloat(norm(q.ans));
+      if (isNaN(x) || isNaN(y)) return norm(a) === norm(q.ans);
+      return Math.abs(x - y) <= (q.tol || 1e-9);
+    }
+    default:
+      return String(a) === "ABCD".charAt(q.ai);
+  }
+}
+function keyText(q){
+  switch (q.type){
+    case "multi":     return q.ais.map(function(i){ return "ABCDE".charAt(i); }).join(", ");
+    case "rowtable":  return q.correct.map(function(c){ return q.cols[c]; }).join(" / ");
+    case "dropdown":  return q.parts.map(function(p){ return strip(p[1][p[2]]); }).join(" / ");
+    case "dragtable": return q.correct.join(", ");
+    case "expr":      return q.ans[0];
+    case "num":       return q.ans;
+    default:          return "ABCD".charAt(q.ai);
+  }
+}
+function youText(q, a){
+  if (a == null || a === "" || a === blankFor(q)) return "";
+  switch (q.type){
+    case "rowtable":
+      return parts(a, q).map(function(c){
+        return c === "-" ? "—" : q.cols[+c]; }).join(" / ");
+    case "dropdown":
+      return parts(a, q).map(function(c, i){
+        return c === "-" ? "—" : strip(q.parts[i][1][+c]); }).join(" / ");
+    case "dragtable":
+      return parts(a, q).map(function(t){ return t === "" ? "—" : t; }).join(", ");
+    case "multi":
+      return String(a).split("").sort().join(", ");
+    default:
+      return String(a);
+  }
+}
+function strip(s){
+  return String(s).replace(/<[^>]+>/g, "").replace(/&minus;/g, "−")
+                  .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
+}
+function hasAnswer(q, a){
+  if (a == null || a === "") return false;
+  if (q.type === "rowtable" || q.type === "dropdown") return String(a).indexOf("-") === -1;
+  if (q.type === "dragtable") return parts(a, q).every(function(t){ return t !== ""; });
+  return !!norm(a);
+}
+
+function answeredCount(){
+  var c = 0;
+  for (var i = 0; i < TOTAL; i++){ if (hasAnswer(DATA[i], answers[DATA[i].n])) c++; }
+  return c;
+}
+
+function ask(heading, message, yesLabel, onYes){
+  var m = document.getElementById("modal");
+  document.getElementById("modal-h").textContent = heading;
+  document.getElementById("modal-p").textContent = message;
+  var yes = document.getElementById("modal-yes"), no = document.getElementById("modal-no");
+  yes.textContent = yesLabel; m.hidden = false; yes.focus();
+  function close(){ m.hidden = true; yes.onclick = null; no.onclick = null; }
+  yes.onclick = function(){ close(); onYes(); };
+  no.onclick = close;
+}
+function printSheet(){
+  var name = (document.getElementById("student") || {}).value || "";
+  var slot = document.getElementById("phname");
+  if (slot) slot.textContent = name ? name : "\u2014";
+  try { window.print(); } catch (e) {}
+}
+
+function save(){
+  try{ localStorage.setItem(STORE, JSON.stringify(
+    {idx:idx, answers:answers, elim:elim, hl:HL, elapsed:elapsed, mode:mode})); }catch(e){}
+}
+function load(){
+  try{ var r = localStorage.getItem(STORE); return r ? JSON.parse(r) : null; }catch(e){ return null; }
+}
+function wipe(){ try{ localStorage.removeItem(STORE); }catch(e){} }
+
+function tick(){ elapsed++; if (elapsed % 15 === 0) save(); }
+function startTicker(){ if (ticker) clearInterval(ticker); ticker = setInterval(tick, 1000); }
+function stopTicker(){ if (ticker){ clearInterval(ticker); ticker = null; } }
+
+function paintChrome(){
+  var showing = (mode === "test");
+  bar.hidden = !showing; track.hidden = !showing;
+  if (!showing) return;
+  document.getElementById("count").textContent = answeredCount() + " of " + TOTAL + " answered";
+  document.getElementById("trackbar").style.width = ((idx / TOTAL) * 100) + "%";
+}
+
+function screenStart(){
+  var saved = load();
+  var canResume = saved && saved.mode === "test" && saved.idx > 0 && saved.idx < TOTAL;
+  return '' +
+  '<div class="card">' +
+    '<h1>Mathematics Section &mdash; Form Q</h1>' +
+    '<p class="lede">' + TOTAL + ' questions, untimed. Questions appear in a fixed order ' +
+      'and you cannot return to a question once you move past it.</p>' +
+    '<ul class="rules">' +
+      '<li><b>Question formats</b><span>Most questions are multiple choice with four ' +
+        'answer choices. Twelve are not: some ask you to select more than one answer, to ' +
+        'type a number or write an expression, to choose from drop-downs, to pick one answer ' +
+        'in each row of a table, or to place answers into a table.</span></li>' +
+      '<li><b>Highlighting</b><span>Select any text in a question or an answer choice to ' +
+        'highlight it. Click a highlight to remove it.</span></li>' +
+      '<li><b>Crossing out answers</b><span>On multiple-choice questions, the small ' +
+        '&times; beside a choice crosses it out while you think. Crossing out never submits ' +
+        'an answer, and you can restore a choice at any time.</span></li>' +
+      (PAPER_Q ? '<li><b>One paper answer</b><span>Question ' + PAPER_Q + ' also asks ' +
+        'you to draw a number line graph on your scratch paper. Keep that paper &mdash; it ' +
+        'is graded with the test.</span></li>' : '') +
+      '<li><b>Navigation</b><span>Use the arrow to move to the next question. There is no ' +
+        'back button during the test.</span></li>' +
+      '<li><b>Coverage</b><span>The 50 questions span every topic the SHSAT tests, and ' +
+        'they get harder as you go. Expect the last ten to be a stretch.</span></li>' +
+      '<li><b>Scoring</b><span>No feedback appears while you test. Your test is scored ' +
+        'automatically as soon as you finish.</span></li>' +
+      '<li><b>Timing</b><span>No time limit. Work at your own pace.</span></li>' +
+    '</ul>' +
+    '<div class="actions">' +
+      '<div class="note">Scratch paper and a pencil are allowed. Calculators are not.</div>' +
+      '<div class="btns">' +
+        (canResume ? '<button class="btn btn-ghost" id="resume">Resume at question ' +
+           DATA[saved.idx].n + '</button>' : '') +
+        '<button class="btn btn-primary" id="begin">Begin test</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+
+/* ------------------------------------------------------- item bodies by type */
+function strikeBtn(L, on){
+  return '<button class="elim" data-elim="' + L + '" type="button" tabindex="-1" ' +
+         'aria-label="' + (on ? "Restore" : "Cross out") + ' choice ' + L + '" ' +
+         'title="' + (on ? "Restore this choice" : "Cross this choice out") + '">' +
+         (on ? "&#8630;" : "&times;") + '</button>';
+}
+
+function bodyMC(q){
+  var out = "", struck = elim[q.n] || "";
+  for (var i = 0; i < q.opts.length; i++){
+    var L = "ABCD".charAt(i), off = struck.indexOf(L) > -1;
+    out += '<div class="choice' + (pending === L ? " on" : "") + (off ? " struck" : "") + '">' +
+           '<button class="pickwrap" data-letter="' + L + '" type="button">' +
+           '<span class="ltr">' + L + '</span>' +
+           '<span class="ct" data-hl="c:' + q.n + ':' + L + '">' + q.opts[i] +
+           '</span></button>' + strikeBtn(L, off) + '</div>';
+  }
+  return '<div class="choices" role="group" aria-label="Answer choices">' + out + '</div>' +
+         '<p class="elimhint">Use &times; to cross out a choice you have ruled out. ' +
+         'Crossing out never submits an answer.</p>' +
+         '<p class="hlhint">Select any text above to highlight it. Click a highlight to ' +
+         'remove it.</p>';
+}
+
+function bodyMulti(q){
+  var chosen = pending ? String(pending).split("") : [], out = "", struck = elim[q.n] || "";
+  for (var i = 0; i < q.opts.length; i++){
+    var L = "ABCDE".charAt(i), on = chosen.indexOf(L) > -1, off = struck.indexOf(L) > -1;
+    out += '<div class="choice' + (on ? " on" : "") + (off ? " struck" : "") + '">' +
+           '<button class="pickwrap" data-check="' + L + '" type="button">' +
+           '<span class="box">' + (on ? "&#10003;" : "") + '</span>' +
+           '<span class="ltr">' + L + '</span>' +
+           '<span class="ct" data-hl="c:' + q.n + ':' + L + '">' + q.opts[i] +
+           '</span></button>' + strikeBtn(L, off) + '</div>';
+  }
+  var full = chosen.length === q.pick;
+  return '<div class="choices" role="group" aria-label="Answer choices">' + out + '</div>' +
+         '<p class="pickmsg' + (full ? " full" : "") + '">' +
+         (full ? "All " + q.pick + " selected."
+               : chosen.length + " of " + q.pick + " selected.") + '</p>' +
+         '<p class="elimhint">Use &times; to cross out a choice you have ruled out.</p>';
+}
+
+function bodyNum(q){
+  return '<div class="grid-in"><label for="gridbox">Your answer</label>' +
+         '<input id="gridbox" type="text" inputmode="decimal" autocomplete="off" ' +
+         'spellcheck="false" value="' + esc(pending == null ? "" : pending) + '">' +
+         '<div class="hint">Numbers only. Use a minus sign for a negative answer and a ' +
+         'decimal point if needed.</div></div>';
+}
+
+var PAL = ["1","2","3","4","5","6","7","8","9","0",
+           "+","-","*","/","(",")","<",">","≤","≥","=",".","x","π"];
+function bodyExpr(q){
+  var keys = "";
+  for (var i = 0; i < PAL.length; i++){
+    keys += '<button type="button" data-key="' + PAL[i] + '">' + PAL[i] + '</button>';
+  }
+  keys += '<button type="button" class="util" data-key="BSP">&#9003;</button>' +
+          '<button type="button" class="util" data-key="CLR">clear</button>';
+  return '<div class="grid-in"><label for="exprbox">Your answer</label>' +
+         '<input id="exprbox" class="exprbox" type="text" autocomplete="off" ' +
+         'spellcheck="false" value="' + esc(pending == null ? "" : pending) + '">' +
+         '<div class="pal">' + keys + '</div>' +
+         '<div class="hint">Type your answer or use the buttons. Write a fraction with a ' +
+         'slash (3/4) and a product with * (0.2*3), and you may combine them in one ' +
+         'expression. Spaces do not matter.' +
+         '</div></div>';
+}
+
+function bodyRowTable(q){
+  var sel = parts(pending, q), head = '<th></th>';
+  for (var c = 0; c < q.cols.length; c++) head += '<th>' + q.cols[c] + '</th>';
+  var rows = "";
+  for (var r = 0; r < q.rows.length; r++){
+    var cells = '<td class="lab">' + q.rows[r] + '</td>';
+    for (var c2 = 0; c2 < q.cols.length; c2++){
+      cells += '<td><button class="rdo' + (sel[r] === String(c2) ? " on" : "") +
+               '" data-rt="' + r + "," + c2 + '" type="button" aria-label="' +
+               q.cols[c2] + ', row ' + (r + 1) + '"></button></td>';
+    }
+    rows += '<tr>' + cells + '</tr>';
+  }
+  return '<table class="rt"><tr>' + head + '</tr>' + rows + '</table>';
+}
+
+function bodyDropdown(q){
+  var sel = parts(pending, q), out = "";
+  for (var i = 0; i < q.parts.length; i++){
+    var p = q.parts[i], opts = '<option value="-">Choose&hellip;</option>';
+    for (var j = 0; j < p[1].length; j++){
+      opts += '<option value="' + j + '"' + (sel[i] === String(j) ? " selected" : "") +
+              '>' + strip(p[1][j]) + '</option>';
+    }
+    out += '<div class="ddline">' + p[0] + '<select data-dd="' + i + '">' + opts +
+           '</select>' + p[3] + '</div>';
+  }
+  return out;
+}
+
+function bodyDragTable(q){
+  var placed = parts(pending, q), used = {}, k = 0;
+  for (var i = 0; i < placed.length; i++){ if (placed[i]) used[placed[i]] = true; }
+  var tray = "";
+  for (var t = 0; t < q.tokens.length; t++){
+    var tk = q.tokens[t];
+    tray += '<button class="tok' + (used[tk] ? " used" : "") + (held === tk ? " held" : "") +
+            '" data-tok="' + tk + '" type="button"' + (used[tk] ? " disabled" : "") + '>' +
+            tk + '</button>';
+  }
+  var head = "";
+  for (var c = 0; c < q.head.length; c++) head += '<th>' + q.head[c] + '</th>';
+  var rows = "";
+  for (var r = 0; r < q.body.length; r++){
+    var cells = "";
+    for (var c2 = 0; c2 < q.body[r].length; c2++){
+      var v = q.body[r][c2];
+      if (v === null){
+        cells += '<td><button class="dropcell' + (placed[k] ? " filled" : "") +
+                 (held && !placed[k] ? " target" : "") + '" data-slot="' + k +
+                 '" type="button">' + (placed[k] || "") + '</button></td>';
+        k++;
+      } else {
+        cells += '<td>' + v + '</td>';
+      }
+    }
+    rows += '<tr>' + cells + '</tr>';
+  }
+  return '<div class="tray">' + tray + '</div>' +
+         '<table class="rt"><tr>' + head + '</tr>' + rows + '</table>' +
+         '<p class="elimhint">Tap an answer, then tap a box to place it. Tap a filled box to ' +
+         'take the answer back.</p>';
+}
+
+function itemBody(q){
+  switch (q.type){
+    case "multi":     return bodyMulti(q);
+    case "num":       return bodyNum(q);
+    case "expr":      return bodyExpr(q);
+    case "rowtable":  return bodyRowTable(q);
+    case "dropdown":  return bodyDropdown(q);
+    case "dragtable": return bodyDragTable(q);
+    default:          return bodyMC(q);
+  }
+}
+
+var BADGE = {num:"Enter your answer", expr:"Write an expression",
+             rowtable:"One per row", dropdown:"Drop-downs", dragtable:"Place the answers"};
+var PICKWORD = {2:"two", 3:"three", 4:"four"};
+function badgeFor(q){
+  if (q.type === "multi")
+    return "Select " + (PICKWORD[q.pick] || q.pick || "all that apply");
+  return BADGE[q.type] || "";
+}
+
+function screenQuestion(){
+  var q = DATA[idx], isLast = (idx === TOTAL - 1);
+  var fig = q.fig ? '<div class="qfig">' + DATA_FIGS[q.fig] + '</div>' : '';
+  return '' +
+  '<div class="card">' +
+    '<div class="eyebrow">' +
+      '<span class="qnum">Question ' + q.n + ' of ' + TOTAL + '</span>' +
+      (badgeFor(q) ? '<span class="badge">' + badgeFor(q) + '</span>' : '') +
+    '</div>' +
+    (q.figtop ? fig : '') + '<div class="stem" data-hl="s:' + q.n + '">' + q.stem + '</div>' + (q.figtop ? '' : fig) + itemBody(q) +
+    '<div class="actions">' +
+      '<div class="note">' + (isLast
+        ? 'Last question. The arrow submits your test.'
+        : 'Once you move on, this question closes.') + '</div>' +
+      '<div class="btns">' +
+        '<button class="arrow' + (isLast ? " finish" : "") + '" id="next" ' +
+          'aria-label="' + (isLast ? "Finish test" : "Next question") + '" ' +
+          'title="' + (isLast ? "Finish test" : "Next question") + '">' +
+          (isLast ? "&#10003;" : "&rarr;") + '</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function printHead(label){
+  var d = new Date();
+  var date = d.toLocaleDateString(undefined, {year:"numeric", month:"long", day:"numeric"});
+  return '<div class="printhead">' +
+    '<div class="ph-title">SHSAT Practice &mdash; Mathematics &middot; Form Q</div>' +
+    '<div class="ph-meta">' + label + ' &nbsp;&middot;&nbsp; Name: <span id="phname">' +
+      '&mdash;</span> &nbsp;&middot;&nbsp; ' + date + '</div></div>';
+}
+
+function sheetChunks(){
+  var per = Math.ceil(TOTAL / 3), out = "";
+  for (var c = 0; c < 3; c++){
+    var rows = "";
+    for (var i = c * per; i < Math.min((c + 1) * per, TOTAL); i++){
+      var q = DATA[i], a = answers[q.n], has = hasAnswer(q, a);
+      rows += '<tr><td class="q">' + q.n + '</td><td class="you' +
+              (has ? '' : ' blank') + '">' +
+              (has ? esc(youText(q, a)) : "&mdash;") + '</td></tr>';
+    }
+    if (rows) out += '<table class="sheet"><thead><tr><th>Q</th><th>Your answer</th>' +
+                     '</tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+  return '<div class="sheetgrid">' + out + '</div>';
+}
+
+function scored(){
+  var right = 0, missed = [], rows = "";
+  for (var i = 0; i < TOTAL; i++){
+    var q = DATA[i], a = answers[q.n], has = hasAnswer(q, a), ok = checkAnswer(q, a);
+    if (ok) right++; else missed.push(q.n);
+    var cut = (elim[q.n] || "");
+    var keyL = (q.type === "mc") ? "ABCD".charAt(q.ai) : null;
+    var selfcut = (keyL && cut.indexOf(keyL) > -1) ?
+        ' <span class="wrong" title="You crossed out the correct answer">&times;</span>' : '';
+    rows += '<tr><td class="q">' + q.n + '</td>' +
+            '<td class="' + (has ? (ok ? "right" : "wrong") : "you blank") + '">' +
+            (has ? esc(youText(q, a)) : "&mdash;") + '</td>' +
+            '<td>' + esc(keyText(q)) + selfcut + '</td>' +
+            '<td>' + (ok ? '<span class="right">correct</span>'
+                         : '<span class="wrong">' + (has ? "incorrect" : "blank") + '</span>') +
+            '</td></tr>';
+  }
+  return {right: right, missed: missed, rows: rows,
+          pct: Math.round((right / TOTAL) * 100)};
+}
+
+function resultsText(){
+  var s = scored();
+  var name = (document.getElementById("student") || {}).value || "(no name)";
+  var lines = [];
+  lines.push("SHSAT Practice - Mathematics, Form Q");
+  lines.push("Student: " + name);
+  lines.push("Date: " + new Date().toLocaleDateString());
+  lines.push("");
+  lines.push("SCORE: " + s.right + " / " + TOTAL + "  (" + s.pct + "%)");
+  lines.push("Blank: " + (TOTAL - answeredCount()) + "     Time: " + fmt(elapsed));
+  lines.push("");
+  lines.push("Missed: " + (s.missed.length ? s.missed.join(", ") : "none"));
+  if (PAPER_Q) lines.push("To grade on paper: number line graph for question " + PAPER_Q + ".");
+  lines.push("");
+  lines.push("Q    Yours   Key     Result");
+  for (var i = 0; i < TOTAL; i++){
+    var q = DATA[i], a = answers[q.n], has = hasAnswer(q, a), ok = checkAnswer(q, a);
+    var pad = function(v, n){ v = String(v); while (v.length < n) v += " "; return v; };
+    lines.push(pad(q.n, 5) + pad(has ? youText(q, a) : "-", 26) + pad(keyText(q), 26) +
+               (ok ? "correct" : (has ? "INCORRECT" : "blank")));
+  }
+  return lines.join("\n");
+}
+
+
+function copyResults(){
+  var txt = resultsText();
+  var done = function(){
+    var n = document.getElementById("mailnote");
+    if (n) n.textContent = "Results copied. Paste them into an email or a document.";
+  };
+  try{
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt, done); });
+    } else { fallbackCopy(txt, done); }
+  }catch(e){ fallbackCopy(txt, done); }
+}
+
+function fallbackCopy(txt, done){
+  try{
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    done();
+  }catch(e){
+    var n = document.getElementById("mailnote");
+    if (n) n.textContent = "Copying was blocked here. Download this file and open it in your " +
+          "browser, then try again.";
+  }
+}
+
+function screenResults(){
+  var s = scored();
+  return '' +
+  '<div class="card">' +
+    printHead("Score report") +
+    '<h1 class="noprint">Test complete</h1>' +
+    '<p class="lede noprint">Your test has been scored. Add a name below if you want it ' +
+      'on the printed report.</p>' +
+    '<div class="namefield noprint"><label for="student">Student name</label>' +
+      '<input id="student" type="text" autocomplete="off" placeholder="Optional, appears on the report"></div>' +
+    (PAPER_Q ? '<div class="paperflag"><b>Still to be graded on paper:</b> the number line ' +
+      'graph for question ' + PAPER_Q + '. The score below covers the typed answer to that ' +
+      'question only.</div>' : '') +
+    '<div class="stats">' +
+      '<div class="stat"><div class="k">Raw score</div><div class="v">' +
+         s.right + ' / ' + TOTAL + '</div></div>' +
+      '<div class="stat"><div class="k">Percent</div><div class="v">' + s.pct + '%</div></div>' +
+      '<div class="stat"><div class="k">Blank</div><div class="v">' +
+         (TOTAL - answeredCount()) + '</div></div>' +
+      '<div class="stat"><div class="k">Total time</div><div class="v">' + fmt(elapsed) + '</div></div>' +
+    '</div>' +
+    '<h2>Questions missed</h2>' +
+    '<p class="missed">' + (s.missed.length ? s.missed.join(', ') : 'None &mdash; a perfect score.') + '</p>' +
+    '<h2>Question by question</h2>' +
+    '<table class="sheet"><thead><tr><th>Q</th><th>Yours</th><th>Key</th><th>Result</th></tr>' +
+      '</thead><tbody>' + s.rows + '</tbody></table>' +
+    '<div class="actions noprint">' +
+      '<div class="note" id="mailnote">Save as PDF opens your browser print dialog; ' +
+        'choose &ldquo;Save as PDF&rdquo; as the destination.</div>' +
+      '<div class="btns">' +
+        '<button class="btn btn-ghost" id="restart">Start over</button>' +
+        '<button class="btn btn-ghost" id="copy">Copy results</button>' +
+        '<button class="btn btn-ghost" id="walk">Review questions</button>' +
+        '<button class="btn btn-primary" id="print">Save as PDF</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function screenReview(){
+  var q = DATA[reviewIdx], a = answers[q.n], ok = checkAnswer(q, a), body;
+  if (q.type === "mc" || q.type === "multi"){
+    var letters = (q.type === "mc") ? "ABCD" : "ABCDE";
+    var want = (q.type === "mc") ? ["ABCD".charAt(q.ai)]
+             : q.ais.map(function(i){ return "ABCDE".charAt(i); });
+    var mine = a ? String(a).split("") : [];
+    var rows = "";
+    for (var i = 0; i < q.opts.length; i++){
+      var L = letters.charAt(i), isKey = want.indexOf(L) > -1, on = mine.indexOf(L) > -1;
+      var tag = isKey ? ' &nbsp;<span class="right">&#10003; correct</span>'
+                      : (on ? ' &nbsp;<span class="wrong">your answer</span>' : '');
+      rows += '<div class="choice' + (isKey || on ? " on" : "") + '" style="cursor:default;' +
+              (isKey ? "border-color:#15803d;background:#f2f8f4" :
+                      (on ? "border-color:#b42318;background:#fdf3f2" : "")) + '">' +
+              '<span class="ltr"' +
+              (isKey ? ' style="background:#15803d;border-color:#15803d;color:#fff"' :
+                      (on ? ' style="background:#b42318;border-color:#b42318;color:#fff"' : '')) +
+              '>' + L + '</span><span class="ct">' + q.opts[i] + tag + '</span></div>';
+    }
+    body = '<div class="choices">' + rows + '</div>';
+  } else {
+    body = '<div class="grid-in"><label>Your answer</label>' +
+           '<div style="font-size:21px;font-weight:600">' +
+           (hasAnswer(q, a) ? esc(youText(q, a))
+                            : '<span class="blank">left blank</span>') + '</div></div>';
+  }
+  var note = '<div class="correct-note">Correct answer: <b>' + esc(keyText(q)) + '</b></div>' +
+             (q.sol ? '<div class="correct-note" style="background:#f7f9fc;' +
+              'border-color:#d9e0e8;color:#37424f">' + q.sol + '</div>' : '');
+  var fig = q.fig ? '<div class="qfig">' + DATA_FIGS[q.fig] + '</div>' : '';
+  return '' +
+  '<div class="card">' +
+    '<div class="rev-head">' +
+      '<span class="qnum">Question ' + q.n + ' of ' + TOTAL + '</span>' +
+      '<span class="verdict ' + (ok ? "right" : "wrong") + '">' +
+        (ok ? "Correct" : (hasAnswer(q, a) ? "Incorrect" : "Blank")) + '</span>' +
+    '</div>' +
+    (q.figtop ? fig : '') + '<div class="stem">' + q.stem + '</div>' + (q.figtop ? '' : fig) + body + note +
+    '<div class="actions">' +
+      '<div class="note">Review mode &mdash; you can move in both directions here.</div>' +
+      '<div class="btns">' +
+        '<button class="btn btn-ghost" id="rprev"' + (reviewIdx === 0 ? " disabled" : "") +
+          '>Previous</button>' +
+        '<button class="btn btn-ghost" id="rsheet">Back to report</button>' +
+        '<button class="btn btn-primary" id="rnext"' +
+          (reviewIdx === TOTAL - 1 ? " disabled" : "") + '>Next</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function render(){
+  if (mode === "start")        app.innerHTML = screenStart();
+  else if (mode === "test")    app.innerHTML = screenQuestion();
+  else if (mode === "results") app.innerHTML = screenResults();
+  else                         app.innerHTML = screenReview();
+  var pageY = (clickY != null) ? clickY
+            : (window.pageYOffset || document.documentElement.scrollTop || 0);
+  clickY = null;
+  paintChrome(); wire(); hlPaintAll(); hlHideBar();
+  if (mode !== "test" || newQ){ newQ = false; window.scrollTo(0, 0); return; }
+  window.scrollTo(0, pageY);
+}
+
+function wire(){
+  var byId = function(id){ return document.getElementById(id); };
+  var begin = byId("begin"), resume = byId("resume");
+  if (begin) begin.onclick = function(){ beginTest(false); };
+  if (resume) resume.onclick = function(){ beginTest(true); };
+
+  // ---- multiple choice: pick, or cross out
+  var picks = app.querySelectorAll("[data-letter]");
+  for (var p = 0; p < picks.length; p++){
+    picks[p].onclick = function(){ pending = this.getAttribute("data-letter"); render(); };
+  }
+  // ---- multi-select
+  var checks = app.querySelectorAll("[data-check]");
+  for (var c = 0; c < checks.length; c++){
+    checks[c].onclick = function(){
+      var q = DATA[idx], L = this.getAttribute("data-check");
+      var cur = pending ? String(pending).split("") : [], at = cur.indexOf(L);
+      if (at > -1) cur.splice(at, 1);
+      else if (cur.length < q.pick) cur.push(L);
+      pending = cur.sort().join("");
+      render();
+    };
+  }
+  // ---- the eliminator
+  var xs = app.querySelectorAll("[data-elim]");
+  for (var e = 0; e < xs.length; e++){
+    xs[e].onclick = function(ev){
+      ev.stopPropagation();
+      var q = DATA[idx], L = this.getAttribute("data-elim");
+      var cur = elim[q.n] || "", at = cur.indexOf(L);
+      elim[q.n] = at > -1 ? cur.slice(0, at) + cur.slice(at + 1) : cur + L;
+      save(); render();
+    };
+  }
+  // ---- one answer per row
+  var rts = app.querySelectorAll("[data-rt]");
+  for (var r = 0; r < rts.length; r++){
+    rts[r].onclick = function(){
+      var q = DATA[idx], rc = this.getAttribute("data-rt").split(",");
+      var cur = parts(pending, q);
+      cur[+rc[0]] = rc[1];
+      pending = cur.join("");
+      render();
+    };
+  }
+  // ---- inline drop-downs
+  var dds = app.querySelectorAll("[data-dd]");
+  for (var d = 0; d < dds.length; d++){
+    dds[d].onchange = function(){
+      var q = DATA[idx], cur = parts(pending, q);
+      cur[+this.getAttribute("data-dd")] = this.value;
+      pending = cur.join("");
+      save();
+    };
+  }
+  // ---- drag table: tap a token, then tap a box
+  var toks = app.querySelectorAll("[data-tok]");
+  for (var t = 0; t < toks.length; t++){
+    toks[t].onclick = function(){
+      var tk = this.getAttribute("data-tok");
+      held = (held === tk) ? null : tk;
+      render();
+    };
+  }
+  var slots = app.querySelectorAll("[data-slot]");
+  for (var s = 0; s < slots.length; s++){
+    slots[s].onclick = function(){
+      var q = DATA[idx], i = +this.getAttribute("data-slot"), cur = parts(pending, q);
+      if (cur[i]){ held = null; cur[i] = ""; }
+      else if (held){ cur[i] = held; held = null; }
+      pending = cur.join("|");
+      render();
+    };
+  }
+  // ---- expression entry
+  var ex = byId("exprbox");
+  if (ex){
+    ex.oninput = function(){ pending = this.value; };
+    ex.onkeydown = function(ev){ if (ev.key === "Enter"){ ev.preventDefault(); advance(); } };
+    var keys = app.querySelectorAll("[data-key]");
+    for (var k = 0; k < keys.length; k++){
+      keys[k].onclick = function(){
+        var v = this.getAttribute("data-key"), box = byId("exprbox");
+        if (v === "CLR"){ box.value = ""; }
+        else if (v === "BSP"){ box.value = box.value.slice(0, -1); }
+        else {
+          var a = box.selectionStart, b = box.selectionEnd;
+          box.value = box.value.slice(0, a) + v + box.value.slice(b);
+          box.setSelectionRange(a + v.length, a + v.length);
+        }
+        pending = box.value; box.focus();
+      };
+    }
+    ex.focus();
+  }
+  var box = byId("gridbox");
+  if (box){
+    box.oninput = function(){ pending = this.value; };
+    box.onkeydown = function(e){ if (e.key === "Enter"){ e.preventDefault(); advance(); } };
+    box.focus();
+  }
+  var next = byId("next"); if (next) next.onclick = advance;
+
+  var print = byId("print"); if (print) print.onclick = printSheet;
+  var student = byId("student");
+  if (student) student.oninput = function(){
+    var slot = byId("phname"); if (slot) slot.textContent = this.value ? this.value : "\u2014";
+  };
+  var walk  = byId("walk");  if (walk)  walk.onclick = function(){ reviewIdx = 0; mode = "review"; render(); };
+  var sheet = byId("rsheet");if (sheet) sheet.onclick = function(){ mode = "results"; render(); };
+  var copyB = byId("copy");  if (copyB) copyB.onclick = copyResults;
+  var rprev = byId("rprev"); if (rprev) rprev.onclick = function(){ if (reviewIdx > 0){ reviewIdx--; render(); } };
+  var rnext = byId("rnext"); if (rnext) rnext.onclick = function(){ if (reviewIdx < TOTAL - 1){ reviewIdx++; render(); } };
+  var restart = byId("restart");
+  if (restart) restart.onclick = function(){
+    ask("Start over?", "This clears every answer and returns you to question 1.",
+        "Start over", function(){
+      wipe(); idx = 0; answers = {}; elim = {}; pending = null; held = null;
+      elapsed = 0; mode = "start"; render();
+    });
+  };
+}
+
+function beginTest(resume){
+  var saved = resume ? load() : null;
+  if (saved){
+    idx = saved.idx || 0;
+    answers = saved.answers || {};
+    elapsed = typeof saved.elapsed === "number" ? saved.elapsed : 0;
+  } else { wipe(); idx = 0; answers = {}; elapsed = 0; }
+  elim = (saved && saved.elim) ? saved.elim : {};
+  pending = answers[DATA[idx].n] != null ? answers[DATA[idx].n] : null;
+  held = null;
+  mode = "test"; startTicker(); render();
+}
+
+function advance(){
+  var q = DATA[idx];
+  if (pending != null && pending !== "" && pending !== blankFor(q))
+    answers[q.n] = pending;
+  held = null;
+  if (idx === TOTAL - 1){
+    ask("Finish the test?", "You will see your full answer sheet. You cannot return to the questions.",
+        "Finish test", finish);
+    return;
+  }
+  idx++;
+  pending = answers[DATA[idx].n] != null ? answers[DATA[idx].n] : null;
+  newQ = true; save(); render();
+}
+
+function finish(){ stopTicker(); mode = "results"; save(); render(); }
+
+/* ============================================================ highlighter */
+var HL = {};              /* HL[region] = [[start,end], ...] over the region's text */
+var hlBar = null;
+var hlDrag = null;
+
+function hlRegionOf(n){
+  while (n){ if (n.nodeType===1 && n.getAttribute && n.getAttribute("data-hl")!=null) return n;
+             n = n.parentNode; }
+  return null;
+}
+function hlTextNodes(root){
+  var out=[], w=document.createTreeWalker(root, 4, null, false), n;
+  while ((n = w.nextNode())) out.push(n);
+  return out;
+}
+function hlOffset(root, node, off){
+  if (node.nodeType===1){                       /* selection landed on an element */
+    var kids = hlTextNodes(node);
+    if (!kids.length) return -1;
+    node = off >= node.childNodes.length ? kids[kids.length-1] : kids[0];
+    off  = off >= node.nodeValue.length ? node.nodeValue.length : 0;
+  }
+  var ns = hlTextNodes(root), t = 0;
+  for (var i=0;i<ns.length;i++){
+    if (ns[i] === node) return t + off;
+    t += ns[i].nodeValue.length;
+  }
+  return -1;
+}
+function hlMerge(list){
+  list.sort(function(a,b){ return a[0]-b[0] || a[1]-b[1]; });
+  var out=[];
+  for (var i=0;i<list.length;i++){
+    var last = out[out.length-1];
+    if (last && list[i][0] <= last[1]) last[1] = Math.max(last[1], list[i][1]);
+    else out.push([list[i][0], list[i][1]]);
+  }
+  return out;
+}
+function hlPaint(root){
+  var reg = root.getAttribute("data-hl"), rs = HL[reg];
+  if (!rs || !rs.length) return;
+  var ns = hlTextNodes(root), pos = 0;
+  for (var i=0;i<ns.length;i++){
+    var node = ns[i], txt = node.nodeValue, s = pos, e = pos + txt.length;
+    pos = e;
+    if (!txt.length || !node.parentNode) continue;
+    var cuts = [];
+    for (var j=0;j<rs.length;j++){
+      var a = Math.max(rs[j][0], s), b = Math.min(rs[j][1], e);
+      if (b > a) cuts.push([a-s, b-s, j]);
+    }
+    if (!cuts.length) continue;
+    var frag = document.createDocumentFragment(), last = 0;
+    for (var k=0;k<cuts.length;k++){
+      if (cuts[k][0] > last) frag.appendChild(document.createTextNode(txt.slice(last, cuts[k][0])));
+      var mk = document.createElement("mark");
+      mk.className = "hl";
+      mk.setAttribute("data-hlr", cuts[k][2]);
+      mk.setAttribute("title", "Click to remove this highlight");
+      mk.appendChild(document.createTextNode(txt.slice(cuts[k][0], cuts[k][1])));
+      frag.appendChild(mk);
+      last = cuts[k][1];
+    }
+    if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  }
+}
+function hlPaintAll(){
+  var rs = document.querySelectorAll("[data-hl]");
+  for (var i=0;i<rs.length;i++) hlPaint(rs[i]);
+}
+function hlHideBar(){
+  if (hlBar && hlBar.parentNode) hlBar.parentNode.removeChild(hlBar);
+  hlBar = null;
+}
+function hlShowBar(rect, label, fn){
+  hlHideBar();
+  hlBar = document.createElement("div");
+  hlBar.className = "hlbar";
+  var b = document.createElement("button");
+  b.type = "button";
+  b.appendChild(document.createTextNode(label));
+  b.onmousedown = function(ev){ ev.preventDefault(); };
+  b.onclick = function(ev){ ev.preventDefault(); ev.stopPropagation(); fn(); hlHideBar(); };
+  hlBar.appendChild(b);
+  document.body.appendChild(hlBar);
+  var sy = window.pageYOffset || document.documentElement.scrollTop || 0;
+  var sx = window.pageXOffset || document.documentElement.scrollLeft || 0;
+  var top = rect.top + sy - hlBar.offsetHeight - 8;
+  if (top < sy + 4) top = rect.bottom + sy + 8;
+  var left = rect.left + sx + rect.width/2 - hlBar.offsetWidth/2;
+  var max = (document.documentElement.clientWidth || 900) - hlBar.offsetWidth - 6;
+  hlBar.style.top  = Math.round(top) + "px";
+  hlBar.style.left = Math.round(Math.max(6, Math.min(left, max))) + "px";
+}
+function hlFromSelection(sel){
+  var rg = sel.getRangeAt(0);
+  var root = hlRegionOf(rg.startContainer);
+  if (!root || root !== hlRegionOf(rg.endContainer)){ hlHideBar(); return; }
+  var s = hlOffset(root, rg.startContainer, rg.startOffset);
+  var e = hlOffset(root, rg.endContainer, rg.endOffset);
+  if (s < 0 || e < 0) { hlHideBar(); return; }
+  var lo = Math.min(s,e), hi = Math.max(s,e);
+  if (hi - lo < 2){ hlHideBar(); return; }
+  var reg = root.getAttribute("data-hl");
+  hlShowBar(rg.getBoundingClientRect(), "Highlight", function(){
+    HL[reg] = hlMerge((HL[reg] || []).concat([[lo, hi]]));
+    if (sel.removeAllRanges) sel.removeAllRanges();
+    save(); render();
+  });
+}
+function hlRemoveBar(m){
+  var root = hlRegionOf(m);
+  if (!root) { hlHideBar(); return; }
+  var reg = root.getAttribute("data-hl"), j = parseInt(m.getAttribute("data-hlr"), 10);
+  hlShowBar(m.getBoundingClientRect(), "Remove highlight", function(){
+    if (HL[reg]) { HL[reg].splice(j, 1); if (!HL[reg].length) delete HL[reg]; }
+    save(); render();
+  });
+}
+
+/* mouseup and click both end the same gesture, and click always comes second, so the
+   two share one debounced handler rather than fighting over the popup */
+var hlMark = null, hlPend = null;
+function hlGesture(){
+  hlPend = null;
+  var sel = window.getSelection();
+  if (sel && !sel.isCollapsed && sel.rangeCount){ hlMark = null; hlFromSelection(sel); return; }
+  if (hlMark){ var m = hlMark; hlMark = null; hlRemoveBar(m); return; }
+  hlHideBar();
+}
+function hlSchedule(){
+  if (hlPend) clearTimeout(hlPend);
+  hlPend = setTimeout(hlGesture, 0);
+}
+function hlOnBar(t){ return t && t.parentNode && t.parentNode.className === "hlbar"; }
+
+document.addEventListener("mouseup",  function(ev){ if (!hlOnBar(ev.target)) hlSchedule(); }, false);
+document.addEventListener("touchend", function(ev){ if (!hlOnBar(ev.target)) hlSchedule(); }, false);
+
+/* a click on a highlight offers to remove it, and never reaches the choice beneath */
+document.addEventListener("click", function(ev){
+  var m = ev.target;
+  while (m && m.nodeType===1 && m.tagName !== "MARK"){
+    if (m.getAttribute && m.getAttribute("data-hl") != null){ m = null; break; }
+    m = m.parentNode;
+  }
+  if (!m || m.nodeType !== 1 || m.tagName !== "MARK") return;
+  ev.preventDefault(); ev.stopPropagation();
+  hlMark = m;
+  hlSchedule();
+}, true);
+
+/* dragging across an answer choice selects text; it must not also pick that choice */
+document.addEventListener("mousedown", function(e){ hlDrag = [e.clientX, e.clientY]; }, true);
+document.addEventListener("click", function(e){
+  if (!hlDrag) return;
+  var dx = e.clientX - hlDrag[0], dy = e.clientY - hlDrag[1];
+  hlDrag = null;
+  if (Math.abs(dx) > 4 || Math.abs(dy) > 4){
+    var sel = window.getSelection();
+    if (sel && !sel.isCollapsed){ e.preventDefault(); e.stopPropagation(); }
+  }
+}, true);
+
+render();
+})();
+</script>
+</body>
+</html>
